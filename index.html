@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Jasleen</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:pink;
+font-family:Arial;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+width:40px;
+height:40px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after{
+content:'';
+position:absolute;
+width:40px;
+height:40px;
+background:red;
+border-radius:50%;
+}
+
+.heart:before{
+top:-20px;
+left:0;
+}
+
+.heart:after{
+left:-20px;
+top:0;
+}
+
+/* movement */
+@keyframes float{
+from{
+transform:translateY(100vh) rotate(45deg);
+}
+to{
+transform:translateY(-120px) rotate(45deg);
+}
+}
+
+/* tap button */
+#tap{
+position:fixed;
+left:50%;
+top:55%;
+transform:translate(-50%,-50%);
+padding:30px 40px;
+font-size:30px;
+background:#ff1493;
+color:white;
+border-radius:20px;
+cursor:pointer;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* birthday message */
+#msg{
+display:none;
+position:fixed;
+top:40%;
+width:100%;
+text-align:center;
+font-size:50px;
+font-weight:bold;
+color:#d1006f;
+}
+</style>
+</head>
+
+<body>
+
+<div id="tap">TAP 💖</div>
+
+<div id="msg">
+🎉 HAPPY BIRTHDAY 🎂<br>
+JASLEEN 💖
+</div>
+
+<audio id="sound">
+<source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+</audio>
+
+<script>
+
+/* create hearts */
+function makeHeart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.background=
+"hsl("+Math.random()*360+",80%,70%)";
+
+h.style.animationDuration=
+(3+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},6000);
+
+}
+
+setInterval(makeHeart,300);
+
+/* tap action */
+let tap=document.getElementById("tap");
+let msg=document.getElementById("msg");
+let sound=document.getElementById("sound");
+
+tap.onclick=function(){
+
+sound.play();
+
+tap.style.display="none";
+
+msg.style.display="block";
+
+};
+
+</script>
+
+</body>
+</html>
